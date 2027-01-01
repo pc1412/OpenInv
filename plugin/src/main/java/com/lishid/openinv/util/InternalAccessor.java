@@ -66,7 +66,7 @@ public class InternalAccessor {
 
   private @Nullable Accessor getAccessor(Logger logger, LanguageManager lang) {
     // The fork adapter is intentionally restricted to the tested Minecraft version.
-    if (PAPER && org.bukkit.Bukkit.getBukkitVersion().split("-", 2)[0].equals("26.4.1")) {
+    if (PAPER && BukkitVersions.MINECRAFT.toString().equals("26.4.1")) {
       return new com.lishid.openinv.internal.paper26_4.InternalAccessor(logger, lang);
     }
 
