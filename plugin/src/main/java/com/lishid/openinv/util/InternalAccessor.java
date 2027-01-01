@@ -65,6 +65,11 @@ public class InternalAccessor {
   }
 
   private @Nullable Accessor getAccessor(Logger logger, LanguageManager lang) {
+    // The fork adapter is intentionally restricted to the tested Minecraft version.
+    if (PAPER && org.bukkit.Bukkit.getBukkitVersion().split("-", 2)[0].equals("26.4.1")) {
+      return new com.lishid.openinv.internal.paper26_4.InternalAccessor(logger, lang);
+    }
+
     // Ensure version is in supported range.
     if (BukkitVersions.MINECRAFT.greaterThan(Version.of(26, 3))
         || BukkitVersions.MINECRAFT.lessThan(Version.of(1, 21, 11))) {
@@ -73,6 +78,9 @@ public class InternalAccessor {
 
     // Spigot adapters.
     if (!PAPER) {
+      if (BukkitVersions.MINECRAFT.greaterThan(Version.of(26, 3))) {
+        return null;
+      }
       if (BukkitVersions.MINECRAFT.greaterThanOrEqual(Version.of(26, 3))) { // 26.3
         return new com.github.jikoo.openinv.internal.spigot26_3.InternalAccessor(logger, lang);
       }

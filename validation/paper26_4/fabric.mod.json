@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"oi_audit","version":"1.0","name":"OpenInv isolated audit","environment":"client","entrypoints":{"client":["oi.audit.ClientAudit"]},"depends":{"minecraft":"26.4.1","fabricloader":">=0.20.1","fabric-api":"*"}}

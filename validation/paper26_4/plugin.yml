@@ -1,0 +1,7 @@
+name: OIAudit
+main: oi.audit.AuditPlugin
+version: '1'
+api-version: '26.4.1'
+depend: [OpenInv]
+commands:
+  oiaudit: {}

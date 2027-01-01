@@ -1,3 +1,22 @@
+## Unofficial Paper 26.4.1 compatibility port (5.3.5-1)
+
+Modified by pc1412 on 2027-01-01, based on the upstream OpenInv 5.3.5 tag.
+The original GPL-3.0 license, author names and existing adapters are retained.
+This fork adds a dedicated Paper 26.4.1 adapter (build 94): the new slot section
+parameter, the tooltip display constructor, and exact-version selection.
+Spigot 26.4.1 and Folia 26.4.1 are not validated by this port.
+
+Download the fork release from [pc1412/OpenInv](https://github.com/pc1412/OpenInv/releases).
+The source includes the Gradle module. The release is produced using
+`scripts/build-paper-26.4.1-port.py`, which compiles the changed Java classes
+against a prepared Paper server and merges them with the SHA-256-verified
+upstream release JAR. A full Gradle build was not used for this release.
+Use JDK 25 and Python 3:
+
+```sh
+python3 scripts/build-paper-26.4.1-port.py OpenInv-5.3.5.jar /path/to/paper-server OpenInv-5.3.5-1.jar
+```
+
 ## About
 
 OpenInv is a Bukkit plugin which allows users to open and edit anyone's
